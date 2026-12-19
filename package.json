@@ -1,0 +1,14 @@
+{
+  "name": "forecast-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Replay daily market data with explicit timing, trading costs and position limits.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node cli.js"
+  }
+}
