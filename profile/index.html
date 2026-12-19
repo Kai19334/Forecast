@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Kai — Field notes in data science</title>
+<style>
+*{box-sizing:border-box}body{--ink:#102337;--paper:#f7f5ed;--mint:#84e4cc;--gold:#efbd82;--grey:#536273;--thin:#c6ccc8;margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+main,nav,footer{max-width:1180px;width:90%;margin:auto}nav,footer,.line,.legend,.links,.action,.heading{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+nav,footer{padding:22px 0;border-bottom:1px solid var(--thin)}a{color:inherit;text-decoration-thickness:1px;text-underline-offset:5px}a:hover{color:#07755f}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+.tag,small,nav,button,.legend,output,.key,footer{font:12px/1.5 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.09em}
+.mark{color:#08745e;font-size:22px;vertical-align:middle}button{padding:7px 13px;border:1px solid currentColor;color:inherit;background:transparent;border-radius:30px;cursor:pointer}button:hover{background:#d5ebe3;color:var(--ink)}.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:6%;padding:65px 0;align-items:end}
+h1,h2,h3,p{margin:0}h1,h2,h3,.lead,.stats b{font-family:Georgia,'Times New Roman','Songti SC',serif;font-weight:normal;line-height:1.08;letter-spacing:-.04em}h1{font-size:clamp(110px,14vw,192px);line-height:.95;margin:9px 0 14px;letter-spacing:-.07em}h1 i{color:#08745e;font-style:normal}.lead{font-size:clamp(28px,3.1vw,41px);letter-spacing:-.024em;line-height:1.16;margin-bottom:21px}.muted{color:var(--grey)}.hero p{max-width:51ch}
+.lab{color:#faf9f1;background:var(--ink);padding:clamp(20px,4vw,52px);border-radius:16px}.lab a:hover,.lab .tag,.mint,output{color:var(--mint)}h2{font-size:clamp(40px,5vw,66px);margin-top:9px}.gold{color:var(--gold)}.lab p{font-size:14px;color:#c4d0db;margin:16px 0 0}.stats,.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.stats{margin:32px 0 20px;border-block:1px solid #394b5e;padding:22px 0}.stats b{display:block;font-size:clamp(27px,3vw,40px);font-variant-numeric:tabular-nums}.key,small{color:#b9c9d7;letter-spacing:.04em}svg{display:block;width:100%;height:clamp(210px,25vw,306px);overflow:visible}
+.legend{justify-content:start;padding:5px 0 12px;gap:22px;letter-spacing:.04em}.controls{grid-template-columns:repeat(3,1fr);margin:15px 0 20px;gap:5%}label{font-size:14px}input{width:100%;accent-color:var(--mint);margin:14px 0 0;cursor:pointer}output{font-size:14px}.action{border-top:1px solid #394b5e;padding-top:20px}.action a{font-size:14px}
+article{display:grid;grid-template-columns:1fr 1fr;gap:8%;padding:54px 0;border-bottom:1px solid var(--thin)}h3{font-size:clamp(32px,3.7vw,51px);margin:14px 0 20px}article p{margin:9px 0 21px;max-width:50ch}article .links{justify-content:start;gap:26px;font-size:15px}.tag{color:#08745e}.network{display:flex;align-items:center;justify-content:center;background:#e5ebe2;border-radius:12px;min-height:218px}.network svg{max-width:450px;height:auto}.lab .line{gap:3px}
+footer{padding:27px 0 43px;border:0}html[lang=zh] .lead,html[lang=zh] h3{line-height:1.4;letter-spacing:0}
+@media(max-width:740px){nav{gap:5px}.links{gap:12px}.hero,article{grid-template-columns:1fr;gap:28px;padding:35px 0}.stats{grid-template-columns:repeat(2,1fr);margin-top:21px}.controls{grid-template-columns:1fr;gap:18px}.legend{gap:10px;font-size:11px}small{font-size:10px}.lab{margin:0 -2%}.line{gap:8px}.network{min-height:140px}.action{gap:12px}.heading{align-items:start}.tag{font-size:11px}nav,footer{font-size:11px}.brand{letter-spacing:0}}
+</style>
+<nav><span class="brand"><span class="mark">✦</span> KAI / FIELD NOTES</span><div class="links"><a href="https://github.com/Kai19334">GitHub ↗</a><button id="lang">中文</button></div></nav>
+<main>
+<header class="hero">
+<div><span class="tag">Data science &nbsp; / &nbsp; UIBE · Beijing</span><h1>Kai<i>.</i></h1><span data-zh="对外经济贸易大学 · 数据科学与大数据技术" class="muted">University of International Business and Economics</span></div>
+<div><div class="lead" data-zh="从一条净值曲线，追到当时能看到的数据。">I like tracing a result back to what we knew at the time.</div>
+<p class="muted" data-zh="我在北京读数据科学，最近在研究量化回测、知识图谱和 AI 智能体。我喜欢把问题写成能反复运行的小实验。">I’m an undergraduate in Beijing working on quantitative experiments and knowledge graphs. I’m also exploring how AI agents can check the evidence behind their answers.</p></div>
+</header>
+<section class="lab">
+<div class="heading"><div><span class="tag" data-zh="01 / 量化研究 · 交互实验">01 / Quantitative research · Interactive</span><h2>Forecast</h2></div><a href="https://github.com/Kai19334/Forecast" data-zh="查看源码 ↗">Source code ↗</a></div>
+<p data-zh="三只虚构资产，252 个模拟交易日。调高交易成本，观察频繁调仓的代价。收盘产生信号，下个交易日开盘模拟成交。">Three fictional assets, 252 sessions. Raise trading costs to see what frequent rebalancing costs. Decisions at the close fill at the next open.</p>
+<div class="stats" aria-live="polite">
+<div><small data-zh="动量收益">Momentum</small><b class="mint" id="active"></b></div>
+<div><small data-zh="买入持有收益">Buy &amp; hold</small><b class="gold" id="passive"></b></div>
+<div><small data-zh="动量最大回撤">Max drawdown</small><b id="dd"></b></div>
+<div><small data-zh="动量成交笔数">Active fills</small><b id="fills"></b></div>
+</div>
+<div class="legend"><span class="mint" data-zh="━ 动量">━ Momentum</span><span class="gold" data-zh="━ 买入持有">━ Buy &amp; hold</span><small data-zh="起始净值 100">Start = 100</small></div>
+<svg id="chart" role="img" aria-label="Simulated equity, starting at 100"></svg>
+<div class="controls">
+<label><span class="line"><span data-zh="回看天数">Lookback (days)</span><output id="wv"></output></span><input id="window" type="range" min="2" max="90" value="20"></label>
+<label><span class="line"><span data-zh="手续费（基点）">Fee (bp)</span><output id="fv"></output></span><input id="fee" type="range" min="0" max="50" value="3"></label>
+<label><span class="line"><span data-zh="滑点（基点）">Slippage (bp)</span><output id="sv"></output></span><input id="slip" type="range" min="0" max="50" value="5"></label>
+</div>
+<div class="action"><button id="reset" data-zh="恢复默认">Reset</button><button id="save" data-zh="导出实验记录 ↓">Export JSON ↓</button></div>
+<p id="cost"></p>
+<p data-zh="只持有涨幅为正且排名前二的标的。单只目标上限 50%，总目标上限 90%。基准从第二天开始持有，包含策略预热期。数据为模拟生成，不代表实际表现。">Up to two positive momentum names. Targets capped at 50% per name and 90% gross. The baseline invests on day two, including the strategy’s warmup. Synthetic data only.</p>
+</section>
+<article><div><span class="tag" data-zh="02 / 知识图谱">02 / Knowledge graphs</span><h3>Nobel Economics Network</h3>
+<p class="muted" data-zh="两位经济学家之间的一条线，代表师生关系，还是论文引用？我把这些关系和原始出处放在同一张图里，让每条边都有据可查。">Does a line between two economists mean mentorship or a citation? I built a map of economics laureates where you can follow a relationship back to its source.</p>
+<div class="links"><a href="https://kai19334.github.io/nobel-economics-network/" data-zh="打开图谱 ↗">Explore atlas ↗</a><a href="https://github.com/Kai19334/nobel-economics-network" data-zh="查看源码 ↗">Source code ↗</a></div></div>
+<div class="network"><svg viewBox="0 0 450 230" aria-hidden="true">
+<path d="M47 105 106 43 160 120 47 105 112 184 160 120 253 66 306 144 160 120 211 193 306 144 381 174 404 91 306 144 334 31 253 66 404 91M106 43 253 66 211 193" fill="none" stroke="#819989" stroke-width="1.3"/>
+<g fill="#102337"><circle cx="47" cy="105" r="6"/><circle cx="106" cy="43" r="9"/><circle cx="112" cy="184" r="5"/><circle cx="211" cy="193" r="8"/><circle cx="306" cy="144" r="15"/><circle cx="381" cy="174" r="7"/><circle cx="404" cy="91" r="8"/><circle cx="334" cy="31" r="5"/></g>
+<circle cx="160" cy="120" r="18" fill="#08745e"/><circle cx="253" cy="66" r="12" fill="#db8b39"/><circle cx="160" cy="120" r="26" fill="none" stroke="#08745e"/></svg></div></article>
+<article><div><span class="tag" data-zh="03 / 正在研究的问题">03 / Open question</span><h3 data-zh="如果删掉那条边呢？">What if we remove that edge?</h3></div><p class="lead" data-zh="如果一个图模型把某条边列为判断的关键，去掉它，模型真的会改变判断吗？">When a graph model singles out one connection as crucial, does removing it actually change the prediction?</p></article>
+</main>
+<footer><span>Kai · Beijing / UTC+8</span><a href="https://github.com/Kai19334">@Kai19334 ↗</a></footer>
+<script>
+/* engine:start */
+// One complete cross-section per day. Gaps are allowed between sessions.
+function validate(rows) {
+  if (!Array.isArray(rows) || rows.length < 2) throw Error('Need at least two sessions');
+  const symbols = Object.keys(rows[0].prices).sort();
+  if (!symbols.length || symbols.some(s => !/^[A-Z][A-Z0-9._-]{0,19}$/.test(s)))
+    throw Error('Invalid or missing symbol');
+  let last = '';
+  for (const {date, prices} of rows) {
+    const d = new Date(date);
+    if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+        !Number.isFinite(+d) || d.toISOString().slice(0,10) !== date || date <= last)
+      throw Error('Invalid or unordered session: ' + date);
+    if (Object.keys(prices).sort().join() !== symbols.join()) throw Error('Universe changed: ' + date);
+    for (const s of symbols) for (const k of ['open','close']) {
+      const value = prices[s][k];
+      if (!Number.isFinite(value) || value <= 0) throw Error('Invalid ' + k + ': ' + date + ' ' + s);
+    }
+    last = date;
+  }
+  return symbols;
+}
+
+// Deliberately narrow CSV dialect: plain, unquoted columns with decimal prices.
+function parseCSV(text) {
+  const [head, ...lines] = text.trim().split(/\r?\n/);
+  if (head !== 'date,symbol,open,close') throw Error('Expected date,symbol,open,close');
+  const rows = [];
+  for (const [i, line] of lines.entries()) {
+    const fields = line.split(',').map(v => v.trim());
+    const [date,symbol,open,close] = fields;
+    if (fields.length !== 4 || ![open, close].every(p => /^\d+(\.\d+)?$/.test(p)))
+      throw Error('Malformed row ' + (i+2));
+    if (rows.at(-1)?.date !== date) rows.push({date,prices:Object.create(null)});
+    const prices = rows.at(-1).prices;
+    if (Object.hasOwn(prices,symbol)) throw Error('Duplicate ' + date + ' ' + symbol);
+    prices[symbol] = {open:Number(open),close:Number(close)};
+  }
+  validate(rows);
+  return rows;
+}
+
+// Fictional prices with alternating trends. No exchange calendar or market feed.
+function sample(count=252, seed=19334) {
+  if (!Number.isInteger(count) || count<2 || count>10000 || !Number.isInteger(seed))
+    throw Error('Invalid sample parameters');
+  const random = () => ((seed = (Math.imul(seed,1664525)+1013904223)>>>0) / 2**32);
+  const levels = [100,80,120], rows = [];
+  const day = new Date('2025-01-06T00:00:00Z');
+  while (rows.length < count) {
+    if (day.getUTCDay() % 6 !== 0) {
+      const prices = {};
+      ['ALTO','BRIO','COVE'].forEach((s,j) => {
+        const drift = 0.0024*Math.sin(rows.length/18+j*2.1);
+        const open = levels[j] * Math.exp((random()-0.5)*0.014);
+        const close = open * Math.exp(drift+(random()-0.5)*0.031);
+        prices[s] = {open,close};
+        levels[j] = close;
+      });
+      rows.push({date:day.toISOString().slice(0,10),prices});
+    }
+    day.setUTCDate(day.getUTCDate()+1);
+  }
+  return rows;
+}
+
+function limits({initial, maxWeight, exposure, feeBps, slipBps}) {
+  if (!Number.isFinite(initial) || initial<=0) throw Error('Invalid initial cash');
+  for (const n of [maxWeight, exposure])
+    if (!Number.isFinite(n) || n<0 || n>1) throw Error('Limits must be in [0,1]');
+  for (const n of [feeBps, slipBps])
+    if (!Number.isFinite(n) || n<0 || n>=10000) throw Error('Invalid costs');
+}
+
+function constrain(requested, symbols, config) {
+  if (requested === null) return null;
+  if (!requested || typeof requested !== 'object' ||
+      ![Object.prototype,null].includes(Object.getPrototypeOf(requested)))
+    throw Error('Expected target object or null');
+  const target = Object.fromEntries(symbols.map(s => [s,0]));
+  let gross = 0;
+  for (const [s, weight] of Object.entries(requested)) {
+    if (!symbols.includes(s) || !Number.isFinite(weight) || weight<0)
+      throw Error('Invalid target: ' + s);
+    target[s] = Math.min(weight,config.maxWeight);
+    gross += target[s];
+  }
+  if (gross > config.exposure)
+    for (const s of symbols) target[s] *= config.exposure/gross;
+  return target;
+}
+
+function value(book, bars, field) {
+  return Object.entries(book.units).reduce((n,[s,q]) => n+q*bars[s][field], book.cash);
+}
+
+// Model the opening auction as one price. Fractional shares, no volume limits.
+function execute(book, row, order, config) {
+  const nav = value(book,row.prices,'open');
+  const fee = config.feeBps/10000, slip = config.slipBps/10000;
+  const buys = [], fills = [];
+  let needed = 0;
+
+  function fill(symbol, qty) {
+    if (qty === 0) return;
+    const open = row.prices[symbol].open;
+    const price = open*(1+Math.sign(qty)*slip);
+    const commission = Math.abs(qty)*price*fee;
+    book.cash -= qty*price+commission;
+    book.units[symbol] += qty;
+    fills.push({signalDate:order.date,date:row.date,symbol,qty,open,price,
+                commission,slippage:Math.abs(qty)*open*slip});
+  }
+
+  // Size all deltas against the same pre-trade NAV. Fund purchases with sales first.
+  for (const [s, weight] of Object.entries(order.target)) {
+    const open = row.prices[s].open;
+    const qty = weight*nav/open-book.units[s];
+    if (qty<0) fill(s,qty);
+    if (qty>0) {
+      buys.push([s,qty]);
+      needed += qty*open*(1+slip)*(1+fee);
+    }
+  }
+  const scale = needed ? Math.min(1,book.cash/needed) : 0;
+  for (const [s,q] of buys) fill(s,q*scale);
+  if (!Number.isFinite(book.cash) || book.cash < -1e-10*nav ||
+      Object.values(book.units).some(q => q<0 || !Number.isFinite(q)))
+    throw Error('Invalid account state');
+  book.cash = Math.max(0,book.cash);
+  return fills;
+}
+
+// Return target fractions of portfolio value. Empty object = cash. null = hold.
+function momentum(window=20, picks=2) {
+  if (![window,picks].every(n => Number.isSafeInteger(n) && n>0))
+    throw Error('Expected positive integer window and picks');
+  return ({index, symbols, close}) => {
+    if (index < window) return null;
+    const leaders = symbols.map(s => [s, close(s)/close(s,window)-1])
+      .filter(([,score]) => score>0)
+      .sort((a,b) => b[1]-a[1]).slice(0,picks);
+    return Object.fromEntries(leaders.map(([s]) => [s,1/leaders.length]));
+  };
+}
+
+function buyAndHold({index, symbols}) {
+  return index === 0 ? Object.fromEntries(symbols.map(s => [s,1/symbols.length])) : null;
+}
+
+
+
+
+
+const defaults = Object.freeze({
+  initial:100000, maxWeight:0.50, exposure:0.90, feeBps:3, slipBps:5
+});
+
+function replay(rows,strategy,options={}) {
+  const symbols = Object.freeze(validate(rows));
+  const config = {...defaults,...options};
+  for (const k of Object.keys(options))
+    if (!Object.hasOwn(defaults,k)) throw Error('Unknown option: '+k);
+  limits(config);
+  const book = {cash:config.initial,units:Object.fromEntries(symbols.map(s=>[s,0]))};
+  const curve = [], trades = [];
+  let pending = null, peak = book.cash, maxDrawdown = 0, costs = 0, turnover = 0;
+  for (const [index,row] of rows.entries()) {
+    if (pending) {
+      const openNav = value(book,row.prices,'open');
+      for (const trade of execute(book,row,pending,config)) {
+        trades.push(trade);
+        costs += trade.commission+trade.slippage;
+        turnover += Math.abs(trade.qty)*trade.open/openNav;
+      }
+    }
+    const equity = value(book,row.prices,'close');
+    if (!(equity>0 && Number.isFinite(equity))) throw Error('Invalid closing value');
+    peak = Math.max(peak,equity);
+    const drawdown = 1-equity/peak;
+    maxDrawdown = Math.max(maxDrawdown,drawdown);
+    curve.push({date:row.date,equity,drawdown,cash:book.cash,units:{...book.units}});
+    if (index === rows.length-1) break;
+    const close = (symbol,lag=0) => {
+      if (!symbols.includes(symbol) || !Number.isInteger(lag) || lag<0 || lag>index)
+        throw Error('Price unavailable at decision time');
+      return rows[index-lag].prices[symbol].close;
+    };
+    const requested = strategy({index,date:row.date,symbols,close});
+    const target = constrain(requested,symbols,config);
+    pending = target === null ? null : {date:row.date,target};
+  }
+  const final = curve.at(-1).equity;
+  const summary = {final,totalReturn:final/config.initial-1,maxDrawdown,costs,
+                   turnover,fills:trades.length};
+  return {config,summary,curve,trades};
+}
+
+/* engine:end */
+const el=id=>document.getElementById(id);
+const labels=[...document.querySelectorAll('[data-zh]')].map(n=>[n,n.textContent]);
+const pct=x=>(x*100).toFixed(2)+'%';
+const data=sample();
+let zh=false, record;
+function plot(a,b) {
+  const svg=el('chart');
+  const w=Math.max(230,svg.clientWidth), h=svg.clientHeight||260;
+  const series=[a,b].map(r=>r.curve.map(c=>100*c.equity/r.config.initial));
+  const lo=Math.floor(Math.min(...series.flat())/5)*5;
+  const hi=Math.ceil(Math.max(...series.flat())/5)*5;
+  const x=i=>8+i*(w-52)/(data.length-1);
+  const y=v=>12+(hi-v)*(h-44)/(hi-lo);
+  let html='';
+  const label=(px,py,t,anchor='start')=>'<text x="'+px+'" y="'+py+'" fill="#bacad7" text-anchor="'+anchor+'" font-family="monospace" font-size="11">'+t+'</text>';
+  for(let i=0;i<=4;i++){
+    const price=lo+(hi-lo)*i/4,py=y(price);
+    html+='<path d="M8 '+py+'H'+(w-44)+'" stroke="#34485c"/>'+label(w-1,py+4,+price.toFixed(2),'end');
+  }
+  html+='<path d="M8 '+y(100)+'H'+(w-44)+'" stroke="#8695a2" stroke-dasharray="3 5"/>';
+  for(const i of [0,62,125,188,251]) html+=label(x(i),h-6,i+1,i?'middle':'start');
+  series.forEach((values,j)=>{
+    const path=values.map((v,i)=>(i?'L':'M')+x(i).toFixed(2)+' '+y(v).toFixed(2)).join(' ');
+    html+='<path d="'+path+'" fill="none" stroke="'+(j?'#efbd82':'#84e4cc')+'" stroke-width="2" stroke-linejoin="round"/>';
+  });
+  svg.innerHTML=html;
+}
+function run() {
+  const [lookback,feeBps,slipBps]=['window','fee','slip'].map(id=>Number(el(id).value));
+  el('wv').textContent=lookback; el('fv').textContent=feeBps; el('sv').textContent=slipBps;
+  const options={feeBps,slipBps};
+  const active=replay(data,momentum(lookback),options);
+  const passive=replay(data,buyAndHold,options);
+  record={seed:19334,lookback,data,active,passive};
+  el('active').textContent=pct(active.summary.totalReturn);
+  el('passive').textContent=pct(passive.summary.totalReturn);
+  el('dd').textContent=pct(active.summary.maxDrawdown);
+  el('fills').textContent=active.summary.fills;
+  const cost=active.summary.costs.toFixed(2);
+  el('cost').textContent=zh?'初始资金 100,000，动量组合累计手续费与滑点为 '+cost+'。':'The active portfolio spent '+cost+' in fees and slippage on 100,000 starting capital.';
+  plot(active,passive);
+}
+for(const id of ['window','fee','slip']) el(id).oninput=run;
+el('reset').onclick=()=>{
+  for(const id of ['window','fee','slip']) el(id).value=el(id).defaultValue;
+  run();
+};
+el('lang').onclick=()=>{
+  zh=!zh;
+  document.documentElement.lang=zh?'zh':'en';
+  for(const [node,en] of labels) node.textContent=zh?node.dataset.zh:en;
+  el('lang').textContent=zh?'EN':'中文';
+  run();
+};
+el('save').onclick=()=>{
+  const link=document.createElement('a');
+  link.download='forecast-'+record.lookback+'d.json';
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+};
+window.addEventListener('resize',()=>plot(record.active,record.passive));
+run();
+</script>
+</html>

@@ -2,7 +2,9 @@
 
 A small, reproducible portfolio simulator for studying how trading costs and execution timing change a strategy. Pure JavaScript, no installation step, no network, no brokerage connection.
 
-**[Kai's research profile](profile/)** · [Strategy code](src/strategies.js) · [Tests](test/replay.test.js) · [示例行情](examples/prices.csv)
+**[Kai’s profile](profile/)** · [Download the interactive lab](https://github.com/Kai19334/Forecast/raw/refs/heads/main/profile/index.html) · [Strategy code](src/strategies.js) · [Tests](test/replay.test.js)
+
+Open the downloaded HTML in a browser. Switch between English and Chinese, adjust the lookback and costs, or export a full JSON ledger. With everything else fixed, move the fee from 3 to 50 bp and watch the momentum result change from +7.17% to −8.20% on the fictional path below.
 
 ## Reproduce an experiment
 
@@ -57,6 +59,8 @@ Return `null` to do nothing, `{}` to exit, or a complete target map. Unmentioned
 | [Engine](src/engine.js) | Mark at each close, track peak-to-trough loss, retain fills and account snapshots |
 
 The simulation assumes fractional shares, immediate fills at the observed open plus 5 basis points of adverse slippage, and a 3 bp commission on each fill. One bp is 0.01%. Targets apply before costs and can drift with prices. Turnover sums absolute traded value at raw opens divided by each opening portfolio value, counting both sides. Final positions are marked at the last close without liquidation.
+
+After editing the core modules, run `node scripts/sync-profile.js` to refresh the embedded engine in the standalone page. The browser checks exercise both languages, the chart, fees and reset.
 
 ## 中文开发笔记
 
