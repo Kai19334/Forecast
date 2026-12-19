@@ -26,12 +26,18 @@ function checkPage(){
     document.body.dataset.result='ok-'+innerWidth;
   }catch(error){document.body.dataset.result='failure '+error.message;}
 }
-writeFileSync(target,page.replace('</html>',()=>'<script>('+checkPage.toString()+')()</script></html>'));
-for(const width of [390,1440]){
+for(const width of [320,390,1440]){
+  // A headless desktop window can silently clamp width to 500px.
+  // Use an iframe to ensure the page receives the requested viewport.
+  const inner=page.replace('</html>',()=>'<script>('+checkPage.toString()+')()</script></html>');
+  const source=inner.replaceAll('&','&amp;').replaceAll('"','&quot;');
+  const frame='<iframe width="'+width+'" height="960" srcdoc="'+source+'"></iframe>';
+  const report='<script>window.onload=()=>{document.body.dataset.result=frames[0].document.body.dataset.result;}</script>';
+  writeFileSync(target,'<!doctype html><body>'+frame+report);
   const dom=execFileSync('google-chrome',['--headless','--disable-gpu','--no-first-run',
-    '--user-data-dir='+join(dir,String(width)),'--window-size='+width+',960',
+    '--user-data-dir='+join(dir,String(width)),'--window-size=1600,1100',
     '--dump-dom','file://'+target],{encoding:'utf8',timeout:30000});
   const result=dom.match(/<body data-result="([^"]+)"/)?.[1];
   console.log(width,result);
-  if(!result?.startsWith('ok-')) throw Error('Browser smoke check failed');
+  if(result!=='ok-'+width) throw Error('Browser smoke check failed');
 }
